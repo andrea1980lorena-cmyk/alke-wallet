@@ -1,0 +1,68 @@
+$(document).ready(function() {
+    // Lógica para la pantalla de inicio de sesión
+    $('#loginForm').submit(function(event) {
+        event.preventDefault(); // Evita el envío del formulario
+        const email = $('#email').val();
+        const password = $('#password').val();
+
+        // Simulando inicio de sesión exitoso
+        $('#alert-container').html('<div class="alert alert-success">Inicio de sesión exitoso.</div>');
+        setTimeout(function() {
+            window.location.href = 'menu.html'; // Redirige al menú principal
+        }, 2000);
+    });
+
+    // Lógica para la pantalla del menú principal
+    $('#depositBtn').click(function() {
+        window.location.href = 'deposit.html';
+    });
+
+    $('#sendMoneyBtn').click(function() {
+        window.location.href = 'sendmoney.html';
+    });
+
+    $('#transactionsBtn').click(function() {
+        window.location.href = 'transactions.html';
+    });
+
+    // Lógica para la pantalla de depósito
+    const balance = localStorage.getItem('balance') || 0;
+    $('#currentBalance').text(balance);
+
+    $('#depositForm').submit(function(event) {
+        event.preventDefault();
+        const amount = parseFloat($('#amount').val());
+        if (amount > 0) {
+            const newBalance = parseFloat(balance) + amount;
+            localStorage.setItem('balance', newBalance);
+            $('#alert-container').html('<div class="alert alert-success">Depósito exitoso: $' + amount + '</div>');
+            setTimeout(function() {
+                window.location.href = 'menu.html';
+            }, 2000);
+        } else {
+            $('#alert-container').html('<div class="alert alert-danger">Ingrese un monto válido.</div>');
+        }
+    });
+
+    // Lógica para enviar dinero
+    $('#sendMoneyBtn').click(function() {
+        const contact = $('#contactName').val();
+        const sendAmount = parseFloat($('#sendAmount').val());
+        if (contact && sendAmount > 0) {
+            $('#confirmationMessage').text(`Se han enviado $${sendAmount} a ${contact}.`);
+            // Aquí podrías agregar lógica para actualizar el saldo
+        } else {
+            $('#confirmationMessage').text('Por favor, complete todos los campos.');
+        }
+    });
+
+    // Lógica para mostrar transacciones
+    const transactions = [
+        { date: '2023-06-01', type: 'Depósito', amount: 100 },
+        { date: '2023-06-02', type: 'Transferencia', amount: 50 },
+    ];
+
+    transactions.forEach(transaction => {
+        $('#transactionList').append(`<li>${transaction.date}: ${transaction.type} - $${transaction.amount}</li>`);
+    });
+});
